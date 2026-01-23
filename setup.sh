@@ -24,9 +24,11 @@ if $not_current_python; then
   echo "Installing required Python version via pyenv..."
   export PATH="$HOME/.pyenv/bin:$PATH"
   eval "$(pyenv init --path)"
-  # shellcheck disable=SC2002
-  cat .python-version | xargs pyenv install
+  head -n 1 .python-version | xargs pyenv install -s
 fi
+
+pyenv local $(head -n 1 .python-version)
+
 python -m venv ./.venv && source ./.venv/bin/activate
 
 command -v poetry > /dev/null 2>&1
