@@ -4,6 +4,7 @@ import {Page} from 'puppeteer';
 dotenv.config();
 
 const LOGIN_URL = "https://moumn.org/cgi-bin/login.pl";
+const V1_MAIN_PAGE = "https://moumn.org/index_v1.php";
 const MOU_USERNAME = process.env.MOU_USERNAME || '';
 const MOU_PASSWORD = process.env.MOU_PASSWORD || '';
 
@@ -18,6 +19,8 @@ export async function loginMou(page: Page) {
 
     console.log(`Submitting MOU login form`);
     await page.click('input[type="submit"]');
+    // MOU updated the website, so temporarily go to the old v1 page
+    await page.goto(V1_MAIN_PAGE);
     await page.waitForSelector(`xpath///*[@id="container"]/div[2]/div[1]/span[contains(text(),'Not ${MOU_USERNAME}?')]`, {timeout: 5000});
     // Verify login was successful by checking for a known element on the landing page
     if (!(await isAuthenticated(page)) || page.url() === LOGIN_URL) {
