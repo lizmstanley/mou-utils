@@ -12,13 +12,9 @@ export default tseslint.config(
   // Optional: Define specific configurations for TypeScript files
   {
     files: ['**/*.ts'],
-    // Environment settings for Node.js
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
-      globals: {
-        ...tseslint.globals.node, // Use Node.js globals
-      },
     },
     // Optional: Add specific rules or overrides here
     rules: {
